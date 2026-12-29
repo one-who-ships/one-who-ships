@@ -13,7 +13,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # branch tip, so re-running an old run can still push
 
       - name: Build languages chart
         run: python3 .github/scripts/languages.py

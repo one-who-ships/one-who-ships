@@ -1,10 +1,10 @@
-# Builds top-languages.svg from all repos you own (private included) once a month.
+# Builds top-languages.svg from all repos you own (private included) once a week.
 # Uses the repository secret METRICS_TOKEN (classic personal access token with "repo" scope).
 name: Metrics
 
 on:
   schedule:
-    - cron: "0 3 1 * *"   # 1st day of every month
+    - cron: "0 3 * * 1"   # every Monday, 03:00 UTC
   workflow_dispatch:       # lets you run it by hand from the Actions tab
 
 jobs:
